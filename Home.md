@@ -1,0 +1,4 @@
+# MIG-T documentation
+
+## Index
+
