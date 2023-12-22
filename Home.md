@@ -2,5 +2,5 @@
 
 ## Index
 
-- [language documentation](/language.md)
-- [used burp API info](/api_info.md)
+- [language documentation](./language.md)
+- [used burp API info](./api_info.md)
