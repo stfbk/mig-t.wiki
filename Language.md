@@ -4,7 +4,7 @@ This section of the documentation explains how the mig-t language used to define
 
 ## Syntax
 
-![image](https://lucid.app/publicSegments/view/351770fa-bf08-4d90-b8f0-6870783efd21/image.png)
+![image](https://github.com/stfbk/mig-t/wiki/media/language_structure.png)
 
 ## Test Suite
 
