@@ -186,7 +186,7 @@ It is possible to edit the decoded content of decode Ops by using edit Operation
   - `jwt edit` JSON path of the key to edit
   - `jwt remove` JSON path of the key to remove
   - `jwt add` JSON path to the key to add + `value` with name
-  - `jwt save` JSON path to the key to save
+  - `jwt save` JSON path to the key to save. Note that you can only save values that are strings or JSON Arrays. Integers and Double will be converted to String.
   - `value` used with edit or add, to specify the value of the key
 - `type`: XML
   - see next XML section
@@ -572,9 +572,9 @@ The Checks tag inside an operation has a list of Check elements, which can be de
   - `contains`
   - `not contains`
   - `is present` specifying true or false, to check whether is present or not
-  - `is in` the value is between a list of values
-  - `is not in` the value is not between a list of values
-  - `is subset of` used to check that a matched JSON array is a subset of the given array. Is subset means that all the values in the matched array are present in the given array.
+  - `is in` the value is between a list of values. If `use variable` is used, you have to specify the name of the variable to use in the value of this tag.
+  - `is not in` the value is not between a list of values. If `use variable` is used, you have to specify the name of the variable to use in the value of this tag.
+  - `is subset of` used to check that a matched JSON array is a subset of the given array. Is subset means that all the values in the matched array are present in the given array. If `use variable` is used, you have to specify the name of the variable to use in the value of this tag.
   - `matches regex` when using `check param` or `check` in json, you can use this tag to execute a regex to the matched value of the parameter or the value of the json key specified with the jsonpath
   - `not matches regex` as `match regex` but the result is true when the regex doesn't match
   - `json schema compliant` to pass a json schema to be validated against what you match with `check`. Can only be used in jwt checks. Make sure to match the json schema with what you are selecting with the json PATH with `check`.
@@ -653,15 +653,16 @@ filling the list wit the checks you need.
 
 ## Save
 
-A message or a string can be saved with this tag. It can be used both in an operation, to save a message, in a _Message Operation_ to save the value of a found parameter and also inside Edit operations.
+Content of different type can be saved and then used by using this tag. It can be used both in an operation, to save a message, in a _Message Operation_ to save the value of a found parameter and also inside Edit operations. The tag to use is:
 
-- `Save` associated with the name of the variable
+- `save` associated with the name of the variable
 
-There are two ways of using the value of a variable, depending of its type:
+There are more ways of using the value of a variable, depending of its type:
 
 - Using a message-type variable: it can be used in an operation with the tag `action` set to intercept there is the possibility of use `replace request` (or `replace response`) with the name of the variable. This way the intercepted message's request (or response) is replaced with the specified variable value. Note that when a message is replaced, all the message operations in that operation will be ignored.
 - Using a string-type variable: can be used in Message Operations or Edit Operations, where you have to add or edit a parameter's value, writing `use` and the name of the variable
   <br>When saving and using variables, take care to assign a variable before its use
+- Using a JSON Array type variable: you can save a JSON array into a variable, for example by using an Edit Operation inside a Decode Operation that decoded a JWT. Then you can use the saved JSON Array in checks.
 
 Note that when saving a variable, if the value is empty (no match or no parameter found), the MessageOperation (edit, add, ..) where the variable is used will not be executed, the execution will continue without errors.
 
@@ -1029,3 +1030,5 @@ Examples: <br>
 - Removed "remove match word" from edit operation, just use edit regex with empty substitution
 - Added decode regex in Decode Operations
 - Added json schema validation in checks for jwts
+- Added possibility of saving JSON Arrays to Variables in Edit Operations
+- Added possibility of using saved JSON Arrays in Checks with Array tags (is in, is subset of, ..)
