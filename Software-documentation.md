@@ -12,6 +12,8 @@ This document wants to provide details about the code of mig-t.
 - [All the classes](#all-the-classes)
 - [Unit tests](#unit-tests)
 - The result (error types, session, applicable)
+- [How to compile the code](#how-to-compile-the-code)
+- [How to debug](#how-to-debug)
 
 ## High-Level view
 
@@ -262,7 +264,7 @@ It is a class storing the action of the session, for example, `open | https://go
 
 ### SessionOperation class
 
-This class stores a session operation, which is a specific operation to do actions on the session. For more details see [here](Language.md#session-operation)
+This class stores a session operation, which is a specific operation to do actions on the session. For more details see [here](Language#session-operation)
 
 > This class is not yet a module; it should be, and it will be changed in the future.
 
@@ -308,3 +310,16 @@ mig-t code is based on Maven; all the dependencies are defined in the `pom.xml` 
 - org.apache.httpcomponents:httpcore:4.4.16
 - com.networknt:json-schema-validator:1.2.0
 - org.apache.commons:commons-text:1.11.0
+
+## How to compile the code
+
+Refer to the [main readme](https://github.com/stfbk/mig-t?tab=readme-ov-file#how-to-compile-the-plugin) in the root of the repo.
+
+## How to debug
+
+Debugging is very useful in finding bugs in mig-t, as there are part of the code that are difficult to cover with unit-tests, for example the session execution.
+Depending on the IDE you are using, the process on how to setup debugging differs. The main idea is that you should launch the Burp jar from the IDE, or attach to the Burp process from the IDE. Following some links on the most common IDEs documentation about debugging:
+
+- [Intellij idea](https://www.jetbrains.com/help/idea/debugging-your-first-java-application.html)
+- [Visual studio code](https://code.visualstudio.com/docs/java/java-debugging)
+- [Eclipse](https://www.eclipse.org/community/eclipse_newsletter/2017/june/article1.php)
