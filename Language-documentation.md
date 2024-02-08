@@ -577,7 +577,7 @@ The Checks tag inside an operation has a list of Check elements, which can be de
   - `is subset of` used to check that a matched JSON array is a subset of the given array. Is subset means that all the values in the matched array are present in the given array. If `use variable` is used, you have to specify the name of the variable to use in the value of this tag.
   - `matches regex` when using `check param` or `check` in json, you can use this tag to execute a regex to the matched value of the parameter or the value of the json key specified with the jsonpath
   - `not matches regex` as `match regex` but the result is true when the regex doesn't match
-  - `json schema compliant` to pass a json schema to be validated against what you match with `check`. Can only be used in jwt checks. Make sure to match the json schema with what you are selecting with the json PATH with `check`.
+  - `json schema compliant` to pass a json schema to be validated against what you match with `check`. Can only be used in jwt checks. Make sure to match the json schema with what you are selecting with the json PATH with `check`. For more info see [this section](#note-on-json-schema-validation)
 
 > Note that you can use `check regex` OR `check` OR `check param`.
 
@@ -610,6 +610,84 @@ Note: when using `check regex` with json content, the specified content will be 
     ]
   }
 ]
+```
+
+#### Note on JSON schema validation
+
+When using JSON schema, you should select which part of your JSON you want to execute the JSON schema validation against. To select all the JSON just use "check": "$.".
+
+> Warning: you shouldn't select leaf keys in the json that have a non-json content (string, integer, array, ...). This is because, a JSON content is expected to be checked by the JSON schema, so you should always select a non-leaf key or the entire json, by writing an appropriate JSON schema to check the specific key.
+
+For example, having this json:
+
+```json
+{
+  "one": "value",
+  "two" : {
+    "three": "value"
+  }
+}
+```
+
+If you want to validate the value of the key `one` you should select all the json, as the key is a leaf. By doing:
+
+```json
+"checks": [
+  {
+    "check": "$.",
+    "json schema compliant": "{\"properties\": {\"one\": {\"type\": \"string\"}}}"
+  }
+]
+```
+
+The json schema correctly indented is:
+
+```json
+{
+  "properties": {
+    "one": {
+      "type": "string"
+    }
+  }
+}
+```
+
+The same holds for the key `three`, which is also a leaf. But this time you can select the `two` key.
+
+```json
+"checks": [
+  {
+    "check": "$.two",
+    "json schema compliant": "{\"three\": {\"type\": \"string\"}}"
+  }
+]
+```
+
+or just doing from the root like before
+
+```json
+"checks": [
+  {
+    "check": "$.",
+    "json schema compliant": "{\"properties\": {\"two\": {\"properties\": {\"three\" : {\"type\": \"string\"}}}}}"
+  }
+]
+```
+
+the json schema correctly indented:
+
+```json
+{
+  "properties": {
+    "two": {
+      "properties": {
+        "three" : {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
 ```
 
 #### Note on JSON values types

@@ -264,7 +264,7 @@ It is a class storing the action of the session, for example, `open | https://go
 
 ### SessionOperation class
 
-This class stores a session operation, which is a specific operation to do actions on the session. For more details see [here](Language#session-operation)
+This class stores a session operation, which is a specific operation to do actions on the session. For more details see [here](Language-documentation#session-operation)
 
 > This class is not yet a module; it should be, and it will be changed in the future.
 
