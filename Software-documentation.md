@@ -292,6 +292,29 @@ This class represents the decode module; based on the settings passed via the JS
 
 This class represents a check module; based on the setting, it imports an API and does some checks on the content.
 
+## Result and oracle
+
+This is a quite difficult topic, the result of a test can be defined by means of different inputs. The components that contibute to the final result are:
+
+- The session execution (optional): can be correctly executed or not correctly executed
+- The [session asserts](Language-documentation.md#asserts-on-session): they are defined inside the session, used to verify browser contents. A session assert can have a positive result or negative result
+- The operations results: they can pass or fail. But they can also be applicable or not applicable.
+
+The previous components are combined to form the result of the test, the session execution can be omitted if the test result is [set properly](Language-documentation.md#result-and-oracle). The components are combined with an AND operator.
+
+$$ \forall{op} \in \text{session\_operations} : op == \text{applicable} \wedge \\ \text{session\_execution} \wedge \\ \forall{sa} \in \text{session\_asserts} \wedge \\ \forall{op} \in \text{session\_operations} : op.result = true $$
+
+### Difference from result and applicable
+
+The idea is to differentiate an error in the execution of the test from a correct execution of the test but a failed result.
+
+For example, if your test wants to verify that a jwt in the body of a message contains a specific value, but mig-t intercepts a message which has an empty body, what should be the result of the test? The possibilities are:
+
+- Treat the test as failed, because that message should contain the JWT in the body, and the fact it does not have it makes the test fail
+- Treat the test as not applicable: it was not possible to check the vaule inside the JWT, the result of the test cannot be correctly determined. This could happen because of many reasons, such as, wrong message selected, error in the server, wrong session, ...
+
+Mig-t uses the second approach. For more info see [this section](Language-documentation.md#understanding-test-results)
+
 ## Dependencies
 
 mig-t code is based on Maven; all the dependencies are defined in the `pom.xml` file that can be found in the root of the project. Here is a list of the dependencies:
