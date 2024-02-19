@@ -2,9 +2,11 @@
 
 This section of the documentation explains how the mig-t language used to define the tests works. It is based on JSON, and feautres different components.
 
+<!--
 ## Syntax
 
 ![image](https://github.com/stfbk/mig-t/wiki/media/language_structure.png)
+-->
 
 ## Test Suite
 
@@ -290,6 +292,7 @@ The available XML actions are:
 
 Note on the occurencies: If there are more elements that has the same tag name, you can use the tag `occurrency` specifying the index of the occurrency you want to edit, for example, if you have three tags named "person", but you want just to edit the third occurrency of that "person" tag, then you need to put three
 
+<!--
 An example:
 
 ```json
@@ -312,8 +315,9 @@ An example:
   }
 ]
 ```
+-->
 
-Note on the namespace: the tag name comprehend the namespace i.e. if the tag you want to select is this:
+> Note on the namespace: the tag name comprehend the namespace i.e. if the tag you want to select is this:
 
 ```xml
 <Something:apple></Something:apple>
@@ -780,10 +784,11 @@ A test can have one of three different results, that are:
 
 Note that if you are filling a field where a regex is expected, you have to backslash (\) all the regex operators such as (?{}.\*) if you need them to be searched instead of executed.
 
+<!--
+
 ## Test examples
 
 ### Example of active tests
-
 ```json
 {
   "test suite": {
@@ -997,6 +1002,8 @@ This passive test checks whether PKCE is used in an OAuth flow, checking if the 
   ]
 }
 ```
+
+-->
 
 # Session Track (User actions)
 

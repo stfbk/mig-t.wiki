@@ -345,4 +345,5 @@ Depending on the IDE you are using, the process on how to setup debugging differ
 
 - [Intellij idea](https://www.jetbrains.com/help/idea/debugging-your-first-java-application.html)
 - [Visual studio code](https://code.visualstudio.com/docs/java/java-debugging)
+    - [vs code remote debug config](https://stackoverflow.com/questions/44372595/how-do-you-attach-to-a-remote-java-debugger-using-visual-studio-code)
 - [Eclipse](https://www.eclipse.org/community/eclipse_newsletter/2017/june/article1.php)
