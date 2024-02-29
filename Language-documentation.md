@@ -95,6 +95,8 @@ A message is divided in three parts
 
 ## Message Operations
 
+> Warning! Message Operations are deprecated. Please, use [Edit Operation](#edit-operation) when defining new tests to edit messages.
+
 The message operations are operations to be done on the intercepted message in an operation.
 The syntax contains always the `from` tag, which specifies the message section where to search to do the given action (url, body, head). Then we have the possible actions:
 
@@ -139,7 +141,7 @@ If you choose the body section, the meaning of the tags is different, infact:
 - `remove match word` is equal to `remove parameter`, the value of these tags is treated as a regex which matches the entire body, all the matches are removed.
 - `edit` is associated with a regex, substituting everything that matches that regex with the value of the `in` tag
 - `save` is associated with a regex, it saves what is matched by that regex, saving it in a variable with name specified in `as` tag
-- `add`is associated with an empty string, teh value will be appended to the body, the value do add is specified with the tag `this` (or `use` in case of a value from a variable)
+- `add` has an empty string as value. The actual string to be appended has to be specified with tag 'value'. The string will be appended to the body.
 
 Note that the content lenght of the body section is automatically updated or removed if the content of the body is edited.
 
