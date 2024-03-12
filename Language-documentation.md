@@ -107,6 +107,7 @@ The syntax contains always the `from` tag, which specifies the message section w
 - `save` it saves the given parameter's value, in a variable with name taken from `as` tag.
 - `save match` is saves the matched string in a variable with name taken from `as` tag
 - `add` add a header with the name specified, and with value specified with `this`.
+- `url decode` can be set to `false` in order to disable url decoding of URL query parameters. Works only with save at the moment.
 
 An example could be:
 
