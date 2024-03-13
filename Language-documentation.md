@@ -190,7 +190,7 @@ It is possible to edit the decoded content of decode Ops by using edit Operation
   - `jwt from` specifies the section of the jwt to edit (header, payload, signature)
   - `jwt edit` JSON path of the key to edit
   - `jwt remove` JSON path of the key to remove
-  - `jwt add` JSON path pointing to the position where add the new key + 'key' with the name of the key and `value` with the value
+  - `jwt add` JSON path pointing to the position where add the new key + 'key' with the name of the key and `value` with the value. Note that avoiding the `value` or lefting its value empty will make the added key value have `null` value.
   - `jwt save` JSON path to the key to save. Note that you can only save values that are strings or JSON Arrays. Integers and Double will be converted to String.
   - `value` used with edit or add, to specify the value of the key
 - `type`: XML
